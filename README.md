@@ -19,31 +19,6 @@ Gunakan kredensial berikut pada halaman `login.php` (data awal dari [`db_pendaft
 
 ## Alur Web Aplikasi
 
-### Diagram Alur Utama
-
-```mermaid
-flowchart TD
-    A["index.php (Portal Publik)"] -->|Pilih kegiatan tersedia & klik Daftar| B["daftar.php (Form Pendaftaran)"]
-    B -->|Validasi & Simpan ke tabel peserta| A
-
-    A -->|Klik Login Admin| C["login.php"]
-    C -->|Username & Password valid| D["dashboard.php"]
-    C -->|Klik Kembali| A
-
-    D --> E["kegiatan.php"]
-    D --> F["peserta.php"]
-    D --> G["laporan.php"]
-    D --> H["logout.php"] -->|Hancurkan session| C
-
-    E -->|Role: Panitia| E1["Ajukan Kegiatan via kegiatan_form.php\n(status: menunggu)"]
-    E -->|Role: Admin| E2["Tambah Kegiatan (status: disetujui)\nSetujui / Tolak pengajuan\nEdit / Hapus kegiatan"]
-
-    F -->|Role: Panitia| F1["Lihat, Cari & Filter Peserta"]
-    F -->|Role: Admin| F2["Edit via peserta_edit.php / Hapus Peserta"]
-
-    G --> G1["Rekap Kuota & Keterisian + Cetak Laporan"]
-```
-
 ### 1. Alur Publik / Peserta (`index.php` → `daftar.php`)
 1. Pengunjung membuka `index.php` untuk melihat daftar kegiatan yang berstatus **`disetujui`**, lengkap dengan tanggal, tempat, dan sisa kuota (`kuota - jumlah peserta terdaftar`).
 2. Jika sisa kuota masih tersedia (`> 0`), tombol **Daftar** akan mengarahkan ke `daftar.php?id=<id_kegiatan>`. Jika kuota habis, badge menampilkan status **Penuh**.
