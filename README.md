@@ -10,8 +10,8 @@ Gunakan kredensial berikut pada halaman `login.php` (data awal dari [`db_pendaft
 
 | Role | Username | Password | Hak Akses Utama |
 | :--- | :--- | :--- | :--- |
-| **Admin** | `Admin` | `admin123` | Kelola penuh kegiatan (tambah, edit, hapus, setujui/tolak), edit/hapus peserta, lihat laporan |
-| **Panitia** | `Panitia` | `panitia123` | Ajukan kegiatan baru (status awal `menunggu`), lihat daftar kegiatan, peserta, dan laporan |
+| **Admin** | `admin` | `admin123` | Kelola penuh kegiatan (tambah, edit, hapus, setujui/tolak), edit/hapus peserta, lihat laporan |
+| **Panitia** | `panitia` | `panitia123` | Ajukan kegiatan baru (status awal `menunggu`), lihat daftar kegiatan, peserta, dan laporan |
 
 > **Catatan:** Password disimpan dalam bentuk hash menggunakan `password_hash()` dan diverifikasi dengan `password_verify()` pada tabel `user`.
 
